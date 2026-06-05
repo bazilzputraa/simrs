@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Login — SIMRS</title>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+	<style>
+		* { box-sizing: border-box; }
+		body {
+			font-family: 'Inter', -apple-system, sans-serif;
+			background: #f8fafc;
+			min-height: 100vh; display: flex; align-items: center;
+			color: #0f172a;
+		}
+		.card {
+			border: 1px solid #e2e8f0;
+			border-radius: .75rem;
+			box-shadow: 0 1px 3px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.02);
+		}
+		.card-header {
+			background: transparent; border-bottom: 1px solid #e2e8f0;
+			padding: 1.5rem 1.5rem 1rem; text-align: center;
+		}
+		.card-header i { color: #16a34a; margin-bottom: .5rem; }
+		.card-header h4 { font-weight: 700; font-size: 1.25rem; letter-spacing: -.02em; }
+		.card-header p { font-size: .8125rem; color: #64748b; margin-bottom: 0; }
+		.card-body { padding: 1.25rem 1.5rem; }
+		.form-label { font-size: .8125rem; font-weight: 500; color: #0f172a; margin-bottom: .25rem; }
+		.form-control {
+			font-size: .875rem; padding: .5rem .75rem;
+			border: 1px solid #e2e8f0; border-radius: .375rem;
+		}
+		.form-control:focus { border-color: #16a34a; box-shadow: 0 0 0 2px rgba(22,163,74,.15); }
+		.input-group-text {
+			background: #f8fafc; border: 1px solid #e2e8f0;
+			color: #94a3b8; font-size: .875rem;
+		}
+		.btn {
+			font-size: .875rem; font-weight: 500; padding: .5rem 1rem;
+			border-radius: .375rem; transition: all .15s;
+		}
+		.btn-primary { background: #16a34a; border-color: #16a34a; }
+		.btn-primary:hover { background: #15803d; border-color: #15803d; }
+		.alert { border: none; border-radius: .5rem; font-size: .8125rem; padding: .75rem 1rem; }
+		.alert-danger { background: #fef2f2; color: #991b1b; }
+		a { color: #16a34a; text-decoration: none; }
+	</style>
+</head>
+<body>
+<div class="container">
+	<div class="row justify-content-center">
+		<div class="col-md-4">
+			<div class="card">
+				<div class="card-header">
+					<i class="fas fa-hospital fa-2x"></i>
+					<h4>SIMRS</h4>
+					<p>Sistem Informasi Manajemen Rumah Sakit</p>
+				</div>
+				<div class="card-body">
+					<?php if ($this->session->flashdata('error')): ?>
+					<div class="alert alert-danger"><?= $this->session->flashdata('error') ?></div>
+					<?php endif; ?>
+
+					<?= form_open('auth/login') ?>
+					<div class="mb-3">
+						<label class="form-label">Username</label>
+						<div class="input-group">
+							<span class="input-group-text"><i class="fas fa-user"></i></span>
+							<input type="text" name="username" class="form-control" required autofocus>
+						</div>
+					</div>
+					<div class="mb-4">
+						<label class="form-label">Password</label>
+						<div class="input-group">
+							<span class="input-group-text"><i class="fas fa-lock"></i></span>
+							<input type="password" name="password" class="form-control" required>
+						</div>
+					</div>
+					<button type="submit" class="btn btn-primary w-100">
+						<i class="fas fa-sign-in-alt me-2"></i>Masuk
+					</button>
+					<?= form_close() ?>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+</body>
+</html>
