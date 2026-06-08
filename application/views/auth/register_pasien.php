@@ -154,12 +154,18 @@
 					<div class="row">
 						<div class="col-md-6 mb-3">
 							<label class="form-label">Password <span class="text-danger">*</span></label>
-							<input type="password" name="password" class="form-control" minlength="6" required>
+							<div class="input-group">
+								<input type="password" name="password" class="form-control" minlength="6" required>
+								<button class="btn btn-outline-secondary" type="button" onclick="togglePassword(this)"><i class="fas fa-eye"></i></button>
+							</div>
 							<div class="text-muted-small">Minimal 6 karakter</div>
 						</div>
 						<div class="col-md-6 mb-3">
 							<label class="form-label">Konfirmasi Password <span class="text-danger">*</span></label>
-							<input type="password" name="password_confirm" class="form-control" required>
+							<div class="input-group">
+								<input type="password" name="password_confirm" class="form-control" required>
+								<button class="btn btn-outline-secondary" type="button" onclick="togglePassword(this)"><i class="fas fa-eye"></i></button>
+							</div>
 						</div>
 					</div>
 					<button type="submit" class="btn btn-primary w-100">
@@ -178,5 +184,12 @@
 		</div>
 	</div>
 </div>
+<script>
+function togglePassword(btn) {
+	var input = btn.parentElement.querySelector('.form-control');
+	if (input.type === 'password') { input.type = 'text'; btn.innerHTML = '<i class="fas fa-eye-slash"></i>'; }
+	else { input.type = 'password'; btn.innerHTML = '<i class="fas fa-eye"></i>'; }
+}
+</script>
 </body>
 </html>

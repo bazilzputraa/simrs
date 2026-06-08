@@ -20,13 +20,13 @@
 						<option value="">-- Pilih Obat --</option>
 						<?php foreach ($obat as $o): ?>
 						<option value="<?= $o->id ?>" data-harga="<?= $o->harga_jual ?>" data-stok="<?= $o->stok ?>">
-							<?= $o->nama ?> (stok: <?= $o->stok ?>)
+							<?= $o->nama ?> (stok: <?= number_format($o->stok, 2, ',', '.') ?>)
 						</option>
 						<?php endforeach; ?>
 					</select>
 				</div>
 				<div class="col-md-2">
-					<input type="number" name="jumlah[]" class="form-control" value="1" min="1" required>
+					<input type="number" step="0.01" name="jumlah[]" class="form-control" value="1" min="1" required>
 				</div>
 				<div class="col-md-4">
 					<input type="text" name="aturan_pakai[]" class="form-control" placeholder="Aturan pakai" value="3x1 sehari">

@@ -31,11 +31,11 @@
 			</div>
 			<div class="col-md-2 mb-3">
 				<label class="form-label">Stok</label>
-				<input type="number" name="stok" class="form-control" value="<?= set_value('stok', $row->stok ?? '0') ?>">
+				<input type="number" step="0.01" name="stok" class="form-control" value="<?= set_value('stok', $row->stok ?? '0') ?>">
 			</div>
 			<div class="col-md-2 mb-3">
 				<label class="form-label">Stok Minimal</label>
-				<input type="number" name="stok_minimal" class="form-control" value="<?= set_value('stok_minimal', $row->stok_minimal ?? '0') ?>">
+				<input type="number" step="0.01" name="stok_minimal" class="form-control" value="<?= set_value('stok_minimal', $row->stok_minimal ?? '0') ?>">
 			</div>
 		</div>
 		<div class="row">
@@ -44,8 +44,16 @@
 				<input type="date" name="expired_date" class="form-control" value="<?= set_value('expired_date', $row->expired_date ?? '') ?>">
 			</div>
 			<div class="col-md-4 mb-3">
-				<label class="form-label">Pabrikan</label>
-				<input type="text" name="pabrikan" class="form-control" value="<?= set_value('pabrikan', $row->pabrikan ?? '') ?>">
+				<label class="form-label">Supplier</label>
+				<div class="input-group">
+					<select name="supplier_id" class="form-select">
+						<option value="">-- Pilih Supplier --</option>
+						<?php foreach ($supplier as $s): ?>
+						<option value="<?= $s->id ?>" <?= set_select('supplier_id', $s->id, isset($row) && $row->supplier_id == $s->id) ?>><?= $s->nama ?></option>
+						<?php endforeach; ?>
+					</select>
+					<a href="<?= site_url('penerimaan_obat/supplier_create') ?>" class="btn btn-outline-primary" target="_blank"><i class="fas fa-plus"></i></a>
+				</div>
 			</div>
 			<?php if (isset($row)): ?>
 			<div class="col-md-4 mb-3 form-check pt-4">

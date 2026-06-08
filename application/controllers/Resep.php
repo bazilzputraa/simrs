@@ -56,7 +56,7 @@ class Resep extends MY_Controller
 				$obat_ids = $this->input->post('obat_id');
 				foreach ($obat_ids as $i => $obat_id)
 				{
-					$jml = (int)$this->input->post('jumlah')[$i];
+					$jml = (float)str_replace(',', '.', $this->input->post('jumlah')[$i]);
 					$obat = $this->Obat_model->get_by_id($obat_id);
 					$subtotal = $obat ? $obat->harga_jual * $jml : 0;
 					$total += $subtotal;

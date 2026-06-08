@@ -147,11 +147,17 @@
 					<div class="row">
 						<div class="col-md-6 mb-3">
 							<label class="form-label">Password Baru</label>
-							<input type="password" name="password" class="form-control" minlength="6" placeholder="Kosongkan jika tidak ingin ganti">
+							<div class="input-group">
+								<input type="password" name="password" class="form-control" minlength="6" placeholder="Kosongkan jika tidak ingin ganti">
+								<button class="btn btn-outline-secondary" type="button" onclick="togglePassword(this)"><i class="fas fa-eye"></i></button>
+							</div>
 						</div>
 						<div class="col-md-6 mb-3">
 							<label class="form-label">Konfirmasi Password</label>
-							<input type="password" name="password_confirm" class="form-control" placeholder="Konfirmasi password baru">
+							<div class="input-group">
+								<input type="password" name="password_confirm" class="form-control" placeholder="Konfirmasi password baru">
+								<button class="btn btn-outline-secondary" type="button" onclick="togglePassword(this)"><i class="fas fa-eye"></i></button>
+							</div>
 						</div>
 					</div>
 					<button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i>Simpan Perubahan</button>
@@ -169,5 +175,12 @@
 	<a href="<?= site_url('pasien_portal/jadwal_dokter') ?>"><i class="fas fa-calendar-alt"></i>Jadwal</a>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function togglePassword(btn) {
+	var input = btn.parentElement.querySelector('.form-control');
+	if (input.type === 'password') { input.type = 'text'; btn.innerHTML = '<i class="fas fa-eye-slash"></i>'; }
+	else { input.type = 'password'; btn.innerHTML = '<i class="fas fa-eye"></i>'; }
+}
+</script>
 </body>
 </html>

@@ -8,6 +8,7 @@ class Obat extends MY_Controller
 		parent::__construct();
 		$this->role_check(['admin', 'farmasi', 'dokter', 'manajemen']);
 		$this->load->model('Obat_model');
+		$this->load->model('Penerimaan_obat_model');
 	}
 
 	public function index()
@@ -21,6 +22,7 @@ class Obat extends MY_Controller
 	{
 		$this->data['judul'] = 'Tambah Obat';
 		$this->data['kategori'] = $this->db->get('kategori_obat')->result();
+		$this->data['supplier'] = $this->Penerimaan_obat_model->get_all_supplier();
 
 		if ($this->input->post())
 		{
@@ -33,16 +35,16 @@ class Obat extends MY_Controller
 				$num = $last ? (int)substr($last, 4) + 1 : 1;
 
 				$data = [
-					'kode'       => 'OBT-' . str_pad($num, 4, '0', STR_PAD_LEFT),
-					'nama'       => $this->input->post('nama'),
+					'kode'        => 'OBT-' . str_pad($num, 4, '0', STR_PAD_LEFT),
+					'nama'        => $this->input->post('nama'),
 					'kategori_id' => $this->input->post('kategori_id') ?: NULL,
-					'satuan'     => $this->input->post('satuan'),
-					'harga_beli' => str_replace(',', '', $this->input->post('harga_beli')),
-					'harga_jual' => str_replace(',', '', $this->input->post('harga_jual')),
-					'stok'       => (int)$this->input->post('stok'),
-					'stok_minimal' => (int)$this->input->post('stok_minimal'),
-					'expired_date' => $this->input->post('expired_date') ?: NULL,
-					'pabrikan'   => $this->input->post('pabrikan')
+					'supplier_id' => $this->input->post('supplier_id') ?: NULL,
+					'satuan'      => $this->input->post('satuan'),
+					'harga_beli'  => str_replace(',', '', $this->input->post('harga_beli')),
+					'harga_jual'  => str_replace(',', '', $this->input->post('harga_jual')),
+					'stok'        => str_replace(',', '.', $this->input->post('stok')),
+					'stok_minimal' => str_replace(',', '.', $this->input->post('stok_minimal')),
+					'expired_date' => $this->input->post('expired_date') ?: NULL
 				];
 
 				$this->Obat_model->insert($data);
@@ -59,6 +61,7 @@ class Obat extends MY_Controller
 		$this->data['judul'] = 'Edit Obat';
 		$this->data['row'] = $this->Obat_model->get_by_id($id);
 		$this->data['kategori'] = $this->db->get('kategori_obat')->result();
+		$this->data['supplier'] = $this->Penerimaan_obat_model->get_all_supplier();
 
 		if ( ! $this->data['row'])
 		{
@@ -75,13 +78,13 @@ class Obat extends MY_Controller
 				$data = [
 					'nama'        => $this->input->post('nama'),
 					'kategori_id' => $this->input->post('kategori_id') ?: NULL,
+					'supplier_id' => $this->input->post('supplier_id') ?: NULL,
 					'satuan'      => $this->input->post('satuan'),
 					'harga_beli'  => str_replace(',', '', $this->input->post('harga_beli')),
 					'harga_jual'  => str_replace(',', '', $this->input->post('harga_jual')),
-					'stok'        => (int)$this->input->post('stok'),
-					'stok_minimal' => (int)$this->input->post('stok_minimal'),
+					'stok'        => str_replace(',', '.', $this->input->post('stok')),
+					'stok_minimal' => str_replace(',', '.', $this->input->post('stok_minimal')),
 					'expired_date' => $this->input->post('expired_date') ?: NULL,
-					'pabrikan'    => $this->input->post('pabrikan'),
 					'status'      => $this->input->post('status') ? TRUE : FALSE
 				];
 
@@ -96,8 +99,15 @@ class Obat extends MY_Controller
 
 	public function delete($id)
 	{
-		$this->Obat_model->delete($id);
-		$this->flash_success('Obat berhasil dihapus');
+		$this->Obat_model->update($id, ['status' => FALSE]);
+		$this->flash_success('Obat berhasil dinonaktifkan');
+		redirect('obat');
+	}
+
+	public function aktifkan($id)
+	{
+		$this->Obat_model->update($id, ['status' => TRUE]);
+		$this->flash_success('Obat berhasil diaktifkan');
 		redirect('obat');
 	}
 }

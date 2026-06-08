@@ -77,6 +77,7 @@
 						<div class="input-group">
 							<span class="input-group-text"><i class="fas fa-lock"></i></span>
 							<input type="password" name="password" class="form-control" required>
+							<button class="btn btn-outline-secondary" type="button" onclick="togglePassword(this)"><i class="fas fa-eye"></i></button>
 						</div>
 					</div>
 					<button type="submit" class="btn btn-primary w-100">
@@ -88,5 +89,12 @@
 		</div>
 	</div>
 </div>
+<script>
+function togglePassword(btn) {
+	var input = btn.parentElement.querySelector('.form-control');
+	if (input.type === 'password') { input.type = 'text'; btn.innerHTML = '<i class="fas fa-eye-slash"></i>'; }
+	else { input.type = 'password'; btn.innerHTML = '<i class="fas fa-eye"></i>'; }
+}
+</script>
 </body>
 </html>

@@ -22,7 +22,7 @@
 				<?php $total = 0; foreach ($detail as $d): $sub = $d->harga_jual * $d->jumlah; $total += $sub; ?>
 				<tr>
 					<td><?= $d->obat_nama ?></td>
-					<td><?= $d->jumlah ?></td>
+					<td><?= number_format($d->jumlah, 2, ',', '.') ?></td>
 					<td><?= $d->aturan_pakai ?? '-' ?></td>
 					<td><?= format_rupiah($d->harga_jual) ?></td>
 					<td><?= format_rupiah($sub) ?></td>

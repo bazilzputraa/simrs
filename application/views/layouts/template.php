@@ -249,6 +249,8 @@
 			<?php endif; ?>
 			<?php if ($has_permission('obat')): ?>
 			<a href="<?= site_url('obat') ?>" class="nav-link <?= uri_string() == 'obat' ? 'active' : '' ?>"><i class="fas fa-tablets"></i> Obat</a>
+			<a href="<?= site_url('penerimaan_obat/supplier') ?>" class="nav-link <?= uri_string() == 'penerimaan_obat/supplier' ? 'active' : '' ?>"><i class="fas fa-truck"></i> Supplier</a>
+			<a href="<?= site_url('penerimaan_obat') ?>" class="nav-link <?= uri_string() == 'penerimaan_obat' ? 'active' : '' ?>"><i class="fas fa-arrow-down"></i> Penerimaan Obat</a>
 			<?php endif; ?>
 			<?php if ($has_permission('tindakan')): ?>
 			<a href="<?= site_url('tindakan') ?>" class="nav-link <?= uri_string() == 'tindakan' ? 'active' : '' ?>"><i class="fas fa-syringe"></i> Tindakan</a>

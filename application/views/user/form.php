@@ -9,7 +9,10 @@
 			</div>
 			<div class="col-md-6 mb-3">
 				<label class="form-label">Password <?= isset($row) ? '(kosongkan jika tidak diubah)' : '<span class="text-danger">*</span>' ?></label>
-				<input type="password" name="password" class="form-control" <?= isset($row) ? '' : 'required minlength=6' ?>>
+				<div class="input-group">
+					<input type="password" name="password" class="form-control" <?= isset($row) ? '' : 'required minlength=6' ?>>
+					<button class="btn btn-outline-secondary" type="button" id="togglePassword"><i class="fas fa-eye"></i></button>
+				</div>
 				<?= form_error('password', '<small class="text-danger">', '</small>') ?>
 			</div>
 		</div>
@@ -71,7 +74,13 @@
 			<textarea name="alamat" class="form-control" rows="2"><?= set_value('alamat', $row->alamat ?? '') ?></textarea>
 		</div>
 		<button type="submit" class="btn btn-primary"><i class="fas fa-save me-1"></i>Simpan</button>
-		<a href="<?= site_url('user') ?>" class="btn btn-secondary">Batal</a>
-		<?= form_close() ?>
 	</div>
+</div>
+<script>
+document.getElementById('togglePassword').addEventListener('click', function() {
+	var input = this.parentElement.querySelector('.form-control');
+	if (input.type === 'password') { input.type = 'text'; this.innerHTML = '<i class="fas fa-eye-slash"></i>'; }
+	else { input.type = 'password'; this.innerHTML = '<i class="fas fa-eye"></i>'; }
+});
+</script>
 </div>

@@ -46,19 +46,19 @@
 			<tr><th style="width:30px">No</th><th>Obat</th><th style="text-align:center;width:60px">Jumlah</th><th>Aturan Pakai</th><th style="text-align:right;width:90px">Harga</th><th style="text-align:right;width:110px">Subtotal</th></tr>
 		</thead>
 		<tbody>
-			<?php $no = 1; $total = 0; foreach ($detail as $d): $sub = (int)$d->harga_jual * (int)$d->jumlah; $total += $sub; ?>
+			<?php $no = 1; $total = 0; foreach ($detail as $d): $sub = (float)$d->harga_jual * (float)$d->jumlah; $total += $sub; ?>
 			<tr>
 				<td><?= $no++ ?></td>
 				<td><?= $d->obat_nama ?></td>
-				<td style="text-align:center"><?= (int)$d->jumlah ?></td>
+				<td style="text-align:center"><?= number_format((float)$d->jumlah, 2, ',', '.') ?></td>
 				<td><?= $d->aturan_pakai ?? '-' ?></td>
-				<td style="text-align:right">Rp <?= number_format((int)$d->harga_jual, 0, ',', '.') ?></td>
-				<td style="text-align:right">Rp <?= number_format($sub, 0, ',', '.') ?></td>
+				<td style="text-align:right">Rp <?= number_format((float)$d->harga_jual, 0, ',', '.') ?></td>
+				<td style="text-align:right">Rp <?= number_format($sub, 2, ',', '.') ?></td>
 			</tr>
 			<?php endforeach; ?>
 		</tbody>
 		<tfoot>
-			<tr><td colspan="5" style="text-align:right">Total</td><td style="text-align:right">Rp <?= number_format($total, 0, ',', '.') ?></td></tr>
+			<tr><td colspan="5" style="text-align:right">Total</td><td style="text-align:right">Rp <?= number_format($total, 2, ',', '.') ?></td></tr>
 		</tfoot>
 	</table>
 

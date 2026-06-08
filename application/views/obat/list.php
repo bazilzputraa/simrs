@@ -10,7 +10,7 @@
 		<div class="table-responsive">
 			<table class="table table-hover mb-0" id="obatTable">
 				<thead>
-					<tr><th>Kode</th><th>Nama</th><th>Kategori</th><th>Satuan</th><th>Harga Jual</th><th>Stok</th><th>Stok Min</th><th>Status</th><th>Aksi</th></tr>
+					<tr><th>Kode</th><th>Nama</th><th>Kategori</th><th>Supplier</th><th>Satuan</th><th>Harga Beli</th><th>Harga Jual</th><th>Stok</th><th>Stok Min</th><th>Aksi</th></tr>
 				</thead>
 				<tbody>
 					<?php foreach ($obat as $o): ?>
@@ -18,16 +18,17 @@
 						<td><?= $o->kode ?></td>
 						<td><?= $o->nama ?></td>
 						<td><?= $o->kategori_nama ?? '-' ?></td>
+						<td><?= $o->supplier_nama ?? '-' ?></td>
 						<td><?= $o->satuan ?></td>
+						<td><?= format_rupiah($o->harga_beli) ?></td>
 						<td><?= format_rupiah($o->harga_jual) ?></td>
 						<td>
-							<span class="<?= $o->stok <= $o->stok_minimal ? 'text-danger fw-bold' : '' ?>"><?= $o->stok ?></span>
+							<span class="<?= $o->stok <= $o->stok_minimal ? 'text-danger fw-bold' : '' ?>"><?= number_format($o->stok, 2, ',', '.') ?></span>
 						</td>
-						<td><?= $o->stok_minimal ?></td>
-						<td><?= $o->status ? status_badge('aktif') : status_badge('tidak_aktif') ?></td>
+						<td><?= number_format($o->stok_minimal, 2, ',', '.') ?></td>
 						<td>
 							<a href="<?= site_url('obat/edit/'.$o->id) ?>" class="btn btn-warning btn-sm btn-icon" title="Edit"><i class="fas fa-edit"></i></a>
-							<a href="<?= site_url('obat/delete/'.$o->id) ?>" class="btn btn-danger btn-sm btn-icon" data-confirm="Hapus?" title="Hapus"><i class="fas fa-trash"></i></a>
+							<a href="<?= site_url('obat/delete/'.$o->id) ?>" class="btn btn-danger btn-sm btn-icon" data-confirm="Nonaktifkan?" title="Nonaktifkan"><i class="fas fa-trash"></i></a>
 						</td>
 					</tr>
 					<?php endforeach; ?>
