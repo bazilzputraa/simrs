@@ -1,10 +1,10 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-class Liveboard extends CI_Controller
-{
-	public $data = array();
+require_once APPPATH . 'core/Public_Controller.php';
 
+class Liveboard extends Public_Controller
+{
 	public function __construct()
 	{
 		parent::__construct();

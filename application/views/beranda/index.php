@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>SIMRS — Rumah Sakit</title>
+	<title><?= $nama_rs ?></title>
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
@@ -62,12 +62,20 @@
 		}
 		.stat-number { font-size: 2rem; font-weight: 700; color: #16a34a; }
 		.stat-label { font-size: .8125rem; color: #64748b; }
+		@media (max-width: 768px) {
+			.hero { padding: 3rem 0; text-align: center; }
+			.hero h1 { font-size: 1.5rem; }
+			.hero .lead { font-size: .9rem; }
+			.section { padding: 2.5rem 0; }
+			.section-title { font-size: 1.25rem; }
+			.feature-card, .doctor-card { padding: 1.25rem; }
+		}
 	</style>
 </head>
 <body>
 <nav class="navbar navbar-expand-lg fixed-top">
 	<div class="container">
-		<a class="navbar-brand" href="<?= site_url('beranda') ?>"><i class="fas fa-hospital me-2"></i>SIMRS</a>
+		<a class="navbar-brand" href="<?= site_url('beranda') ?>"><i class="fas fa-hospital me-2"></i><?= $nama_rs ?></a>
 		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
 			<span class="navbar-toggler-icon"></span>
 		</button>
@@ -91,7 +99,7 @@
 	<div class="container position-relative">
 		<div class="row align-items-center">
 			<div class="col-lg-6">
-				<h1 class="display-4 fw-bold mb-3">Selamat Datang di SIMRS</h1>
+				<h1 class="display-4 fw-bold mb-3">Selamat Datang di <?= $nama_rs ?></h1>
 				<p class="lead mb-4 opacity-90">Sistem Informasi Manajemen Rumah Sakit yang terintegrasi untuk pelayanan kesehatan yang lebih baik.</p>
 				<div class="d-flex gap-3 flex-wrap">
 					<a href="<?= site_url('antrean') ?>" class="btn btn-light btn-lg px-4 fw-semibold"><i class="fas fa-clock me-2"></i>Ambil Antrean</a>
@@ -195,7 +203,7 @@
 	<div class="container">
 		<div class="row g-4">
 			<div class="col-md-4">
-				<h6 class="mb-3"><i class="fas fa-hospital me-2"></i>SIMRS</h6>
+				<h6 class="mb-3"><i class="fas fa-hospital me-2"></i><?= $nama_rs ?></h6>
 				<p class="small">Sistem Informasi Manajemen Rumah Sakit — memberikan pelayanan kesehatan terbaik untuk masyarakat.</p>
 			</div>
 			<div class="col-md-4">
@@ -210,14 +218,14 @@
 			<div class="col-md-4">
 				<h6 class="mb-3">Kontak</h6>
 				<ul class="list-unstyled small">
-					<li class="mb-1"><i class="fas fa-map-marker-alt me-2"></i>Jl. Kesehatan No. 1</li>
-					<li class="mb-1"><i class="fas fa-phone me-2"></i>(021) 1234-5678</li>
-					<li class="mb-1"><i class="fas fa-envelope me-2"></i>info@simrs.com</li>
+					<li class="mb-1"><i class="fas fa-map-marker-alt me-2"></i><?= $alamat_rs ? ($alamat_rs . ', ' . $kota_rs) : 'Jl. Kesehatan No. 1' ?></li>
+					<li class="mb-1"><i class="fas fa-phone me-2"></i><?= $telp_rs ?: '(021) 1234-5678' ?></li>
+					<li class="mb-1"><i class="fas fa-envelope me-2"></i><?= $email_rs ?: 'info@simrs.com' ?></li>
 				</ul>
 			</div>
 		</div>
 		<hr class="border-secondary my-3">
-		<p class="text-center small mb-0">&copy; <?= date('Y') ?> SIMRS. All rights reserved.</p>
+		<p class="text-center small mb-0">&copy; <?= date('Y') ?> <?= $nama_rs ?>. All rights reserved.</p>
 	</div>
 </footer>
 

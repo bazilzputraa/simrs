@@ -3,13 +3,14 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title><?= $judul ?> — SIMRS</title>
+	<title><?= $judul ?> — <?= $nama_rs ?></title>
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
 	<link href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.14.5/sweetalert2.min.css" rel="stylesheet">
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.14.5/sweetalert2.all.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 	<style>
 		:root {
 			--bg: #f8fafc;
@@ -199,13 +200,24 @@
 		code { font-size: .8125rem; color: var(--text); background: #f1f5f9; padding: .125rem .375rem; border-radius: .25rem; }
 		.opacity-50 { opacity: .5; }
 		.stat-icon { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); font-size: 2.5rem; opacity: .2; }
-		a:not(.btn):not(.nav-link):not(.page-link) { color: var(--accent); text-decoration: none; }
-		a:not(.btn):not(.nav-link):not(.page-link):hover { text-decoration: underline; }
+		.chart-card .card-header { border-bottom: 0; padding-bottom: 0; }
+.chart-card canvas { height: 220px; max-width: 100%; }
+
 		@media (max-width: 768px) {
-			.sidebar { transform: translateX(calc(var(--sidebar-w) * -1)); }
+			.sidebar { transform: translateX(-100%); }
 			.sidebar.mobile-open { transform: translateX(0); }
+			#sidebarOverlay.active { display: block; }
 			.content { margin-left: 0; padding: 1rem; }
-			.sidebar-overlay.active { display: block; }
+			.chart-card canvas { height: 180px; }
+			.navbar-top { flex-wrap: wrap; gap: .5rem; }
+			.navbar-top h5 { font-size: .95rem; }
+			.card-body { padding: .75rem; }
+			.card-header { flex-wrap: wrap; gap: .5rem; }
+			.user-info .user-name { display: none; }
+			.table { font-size: .8125rem; }
+			.table td, .table th { white-space: nowrap; }
+			.btn-group { flex-wrap: nowrap; }
+			.btn-group .btn { padding: .25rem .4rem; font-size: .75rem; }
 		}
 	</style>
 </head>
@@ -214,13 +226,13 @@
 	<div class="sidebar-overlay" id="sidebarOverlay"></div>
 
 	<aside class="sidebar" id="sidebar">
-		<div class="brand"><i class="fas fa-hospital"></i> SIMRS</div>
+		<div class="brand"><i class="fas fa-hospital"></i> <?= $nama_rs ?></div>
 		<nav>
 			<a href="<?= site_url('dashboard') ?>" class="nav-link <?= uri_string() == 'dashboard' ? 'active' : '' ?>">
 				<i class="fas fa-tachometer-alt"></i> Dashboard
 			</a>
 
-			<?php if ($has_permission('pasien') || $has_permission('dokter') || $has_permission('poli') || $has_permission('obat') || $has_permission('tindakan') || $has_permission('ruangan')): ?>
+			<?php if ($has_permission('pasien') || $has_permission('dokter') || $has_permission('jadwal_dokter') || $has_permission('poli') || $has_permission('obat') || $has_permission('tindakan') || $has_permission('ruangan')): ?>
 			<div class="nav-header">Master Data</div>
 			<?php endif; ?>
 			<?php if ($has_permission('pasien')): ?>
@@ -228,6 +240,9 @@
 			<?php endif; ?>
 			<?php if ($has_permission('dokter')): ?>
 			<a href="<?= site_url('dokter') ?>" class="nav-link <?= uri_string() == 'dokter' ? 'active' : '' ?>"><i class="fas fa-user-md"></i> Dokter</a>
+			<?php endif; ?>
+			<?php if ($has_permission('jadwal_dokter')): ?>
+			<a href="<?= site_url('jadwal_dokter') ?>" class="nav-link <?= uri_string() == 'jadwal_dokter' ? 'active' : '' ?>"><i class="fas fa-calendar-alt"></i> Jadwal Dokter</a>
 			<?php endif; ?>
 			<?php if ($has_permission('poli')): ?>
 			<a href="<?= site_url('poli') ?>" class="nav-link <?= uri_string() == 'poli' ? 'active' : '' ?>"><i class="fas fa-building"></i> Poli</a>
@@ -242,7 +257,7 @@
 			<a href="<?= site_url('ruangan') ?>" class="nav-link <?= uri_string() == 'ruangan' ? 'active' : '' ?>"><i class="fas fa-door-open"></i> Ruangan</a>
 			<?php endif; ?>
 
-			<?php if ($has_permission('pendaftaran') || $has_permission('antrean') || $has_permission('rekam_medis') || $has_permission('resep') || $has_permission('pembayaran')): ?>
+			<?php if ($has_permission('pendaftaran') || $has_permission('antrean') || $has_permission('rawat_inap') || $has_permission('laborat') || $has_permission('radiologi') || $has_permission('rekam_medis') || $has_permission('resep') || $has_permission('pembayaran') || $has_permission('konsultasi')): ?>
 			<div class="nav-header">Pelayanan</div>
 			<?php endif; ?>
 			<?php if ($has_permission('pendaftaran')): ?>
@@ -250,6 +265,18 @@
 			<?php endif; ?>
 			<?php if ($has_permission('antrean')): ?>
 			<a href="<?= site_url('antrean_admin') ?>" class="nav-link <?= uri_string() == 'antrean_admin' ? 'active' : '' ?>"><i class="fas fa-users"></i> Antrean</a>
+			<?php endif; ?>
+			<?php if ($has_permission('konsultasi')): ?>
+			<a href="<?= site_url('konsultasi') ?>" class="nav-link <?= uri_string() == 'konsultasi' ? 'active' : '' ?>"><i class="fas fa-comments"></i> e-Konsultasi</a>
+			<?php endif; ?>
+			<?php if ($has_permission('rawat_inap')): ?>
+			<a href="<?= site_url('rawat_inap') ?>" class="nav-link <?= uri_string() == 'rawat_inap' ? 'active' : '' ?>"><i class="fas fa-bed"></i> Rawat Inap</a>
+			<?php endif; ?>
+			<?php if ($has_permission('laborat')): ?>
+			<a href="<?= site_url('laborat') ?>" class="nav-link <?= uri_string() == 'laborat' ? 'active' : '' ?>"><i class="fas fa-flask"></i> Laboratorium</a>
+			<?php endif; ?>
+			<?php if ($has_permission('radiologi')): ?>
+			<a href="<?= site_url('radiologi') ?>" class="nav-link <?= uri_string() == 'radiologi' ? 'active' : '' ?>"><i class="fas fa-x-ray"></i> Radiologi</a>
 			<?php endif; ?>
 			<?php if ($has_permission('rekam_medis')): ?>
 			<a href="<?= site_url('rekam_medis') ?>" class="nav-link <?= uri_string() == 'rekam_medis' ? 'active' : '' ?>"><i class="fas fa-notes-medical"></i> Rekam Medis</a>
@@ -266,7 +293,7 @@
 			<a href="<?= site_url('laporan') ?>" class="nav-link <?= uri_string() == 'laporan' ? 'active' : '' ?>"><i class="fas fa-chart-bar"></i> Laporan</a>
 			<?php endif; ?>
 
-			<?php if ($has_permission('user') || $has_permission('hak_akses')): ?>
+			<?php if ($has_permission('user') || $has_permission('hak_akses') || $has_permission('setting')): ?>
 			<div class="nav-header">Sistem</div>
 			<?php endif; ?>
 			<?php if ($has_permission('user')): ?>
@@ -274,6 +301,9 @@
 			<?php endif; ?>
 			<?php if ($has_permission('hak_akses')): ?>
 			<a href="<?= site_url('hak_akses') ?>" class="nav-link <?= uri_string() == 'hak_akses' ? 'active' : '' ?>"><i class="fas fa-shield-alt"></i> Hak Akses</a>
+			<?php endif; ?>
+			<?php if ($has_permission('setting')): ?>
+			<a href="<?= site_url('setting') ?>" class="nav-link <?= uri_string() == 'setting' ? 'active' : '' ?>"><i class="fas fa-cog"></i> Setting</a>
 			<?php endif; ?>
 		</nav>
 	</aside>

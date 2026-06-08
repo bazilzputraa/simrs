@@ -22,6 +22,7 @@
 						<td><?= format_rupiah($d->tarif) ?></td>
 						<td><?= $d->status ? status_badge('aktif') : status_badge('tidak_aktif') ?></td>
 						<td>
+							<a href="<?= site_url('jadwal_dokter/create?dokter_id='.$d->id) ?>" class="btn btn-outline-accent btn-sm btn-icon" title="Atur Jadwal"><i class="fas fa-calendar-alt"></i></a>
 							<a href="<?= site_url('dokter/edit/'.$d->id) ?>" class="btn btn-warning btn-sm btn-icon" title="Edit"><i class="fas fa-edit"></i></a>
 							<a href="<?= site_url('dokter/delete/'.$d->id) ?>" class="btn btn-danger btn-sm btn-icon" data-confirm="Hapus?" title="Hapus"><i class="fas fa-trash"></i></a>
 						</td>

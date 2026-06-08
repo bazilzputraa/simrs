@@ -115,10 +115,10 @@ class Pembayaran extends MY_Controller
 		$detail = $this->Pembayaran_model->get_detail($id);
 
 		$this->load->library('Pdf');
-		$html = $this->load->view('pembayaran/invoice_pdf', [
+		$html = $this->load->view('pembayaran/invoice_pdf', array_merge($this->data, [
 			'row'    => $row,
 			'detail' => $detail
-		], TRUE);
+		]), TRUE);
 
 		$this->pdf->load_html($html);
 		$this->pdf->render();

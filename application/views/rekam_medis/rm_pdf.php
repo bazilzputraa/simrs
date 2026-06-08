@@ -1,33 +1,35 @@
+<!DOCTYPE html>
 <html>
 <head>
-	<meta charset="UTF-8">
+	<meta charset="utf-8">
+	<title>Rekam Medis — <?= $row->no_rm ?></title>
 	<style>
-		@page { margin: 2cm; }
-		body { font-family: 'DejaVu Sans', sans-serif; font-size: 10px; color: #1e293b; line-height: 1.5; }
-		.header { border-bottom: 3px solid #1e293b; padding-bottom: 12px; margin-bottom: 20px; }
-		.header h1 { margin: 0; font-size: 18px; color: #1e293b; letter-spacing: 1px; }
-		.header .sub { font-size: 8px; color: #64748b; margin-top: 3px; }
-		.doc-title { text-align: center; font-size: 14px; font-weight: bold; color: #1e293b; margin-bottom: 18px; letter-spacing: 2px; text-transform: uppercase; }
-		.section-title { border-bottom: 1.5px solid #1e293b; padding-bottom: 4px; font-size: 11px; font-weight: bold; color: #1e293b; margin: 18px 0 8px 0; letter-spacing: 0.5px; }
-		.info-table { width: 100%; font-size: 9px; margin-bottom: 4px; }
-		.info-table td { padding: 2px 0; }
-		.info-table td:first-child { color: #64748b; width: 130px; }
-		.content-box { padding: 8px 10px; background: #f8fafc; border: 1px solid #e2e8f0; margin-bottom: 8px; font-size: 9px; line-height: 1.6; color: #334155; }
-		table.tindakan { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9px; }
-		table.tindakan th { background: #1e293b; color: #fff; padding: 6px; text-align: left; font-size: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
-		table.tindakan td { padding: 5px 6px; border-bottom: 1px solid #e2e8f0; }
-		table.tindakan tr:nth-child(even) { background: #f8fafc; }
-		.footer { text-align: center; margin-top: 35px; font-size: 8px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+		body { font-family: 'DejaVu Sans', sans-serif; font-size: 10pt; color: #1e293b; }
+		.header { text-align: center; border-bottom: 2px solid #16a34a; padding-bottom: 10px; margin-bottom: 20px; }
+		.header h2 { margin: 0; font-size: 14pt; }
+		.header p { margin: 2px 0; color: #64748b; font-size: 8pt; }
+		.doc-title { text-align: center; font-size: 12pt; font-weight: bold; color: #16a34a; margin-bottom: 18px; }
+		.section-title { border-bottom: 1.5px solid #16a34a; padding-bottom: 3px; font-size: 10pt; font-weight: bold; color: #1e293b; margin: 16px 0 8px; }
+		.info-table { width: 100%; font-size: 9pt; margin-bottom: 4px; }
+		.info-table td { padding: 2px 5px; }
+		.info-table td:first-child { color: #64748b; width: 140px; }
+		.content-box { padding: 8px 10px; background: #f8fafc; border: 1px solid #e2e8f0; margin-bottom: 8px; font-size: 9pt; line-height: 1.6; }
+		table.items { width: 100%; border-collapse: collapse; margin: 8px 0; }
+		table.items th { background: #16a34a; color: #fff; padding: 5px 8px; font-size: 9pt; text-align: left; }
+		table.items td { padding: 4px 8px; font-size: 9pt; border-bottom: 1px solid #e2e8f0; }
+		table.items tr:nth-child(even) { background: #f8fafc; }
+		.footer { text-align: center; margin-top: 30px; font-size: 8pt; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 10px; }
 	</style>
 </head>
 <body>
 	<div class="header">
-		<h1>RUMAH SAKIT TECHNO MEDIC</h1>
-		<div class="sub">Kabupaten Bantul, Daerah Istimewa Yogyakarta &nbsp;|&nbsp; Telp: (0274) 555-1234</div>
+		<h2><?= $nama_rs ?></h2>
+		<p><?= $alamat_rs ?><?= $kota_rs ? ', ' . $kota_rs : '' ?> &mdash; Telp: <?= $telp_rs ?: '-' ?></p>
 	</div>
 
-	<div class="doc-title">Rekam Medis</div>
+	<div class="doc-title">REKAM MEDIS</div>
 
+	<div class="section-title">Info Kunjungan</div>
 	<table class="info-table">
 		<tr><td>No. Registrasi</td><td>: <?= $row->no_registrasi ?? '-' ?></td></tr>
 		<tr><td>Tanggal Periksa</td><td>: <?= format_tanggal($row->tgl_periksa) ?></td></tr>
@@ -36,7 +38,6 @@
 	</table>
 
 	<div class="section-title">Data Pasien</div>
-
 	<table class="info-table">
 		<tr><td>Nama</td><td>: <?= $row->pasien_nama ?></td></tr>
 		<tr><td>No. RM</td><td>: <?= $row->no_rm ?></td></tr>
@@ -51,7 +52,6 @@
 	<div class="content-box"><?= nl2br($row->anamnesa ?? '-') ?></div>
 
 	<div class="section-title">Diagnosa</div>
-
 	<table class="info-table">
 		<tr><td>Diagnosa Utama</td><td>: <?= $row->diagnosa_nama ? $row->kode_icd . ' — ' . $row->diagnosa_nama : '-' ?></td></tr>
 		<tr><td>Diagnosa Sekunder</td><td>: <?= $row->diagnosa_sekunder ?? '-' ?></td></tr>
@@ -62,7 +62,7 @@
 
 	<?php if (isset($tindakan) && $tindakan): ?>
 	<div class="section-title">Tindakan</div>
-	<table class="tindakan">
+	<table class="items">
 		<thead><tr><th style="width:30px">No</th><th>Tindakan</th><th style="text-align:center;width:60px">Jumlah</th><th style="text-align:right;width:110px">Tarif</th></tr></thead>
 		<tbody>
 			<?php $no = 1; foreach ($tindakan as $t): ?>
@@ -70,7 +70,7 @@
 				<td><?= $no++ ?></td>
 				<td><?= $t->tindakan_nama ?></td>
 				<td style="text-align:center"><?= $t->jumlah ?></td>
-				<td style="text-align:right"><?= 'Rp ' . number_format($t->tarif * $t->jumlah, 0, ',', '.') ?></td>
+				<td style="text-align:right">Rp <?= number_format((int)$t->tarif * (int)$t->jumlah, 0, ',', '.') ?></td>
 			</tr>
 			<?php endforeach; ?>
 		</tbody>
@@ -83,7 +83,7 @@
 	<?php endif; ?>
 
 	<div class="footer">
-		<p>Dokumen ini bersifat rahasia dan hanya untuk kepentingan medis</p>
+		<p>Dicetak dari <?= $nama_rs ?> &mdash; Dokumen ini bersifat rahasia dan hanya untuk kepentingan medis</p>
 		<p>Dicetak pada: <?= date('d/m/Y H:i') ?></p>
 	</div>
 </body>

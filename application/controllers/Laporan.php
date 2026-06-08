@@ -41,6 +41,8 @@ class Laporan extends MY_Controller
 		$data['start_date'] = $start;
 		$data['end_date'] = $end;
 
+		$data = array_merge($this->data, $data);
+
 		$this->load->library('Pdf');
 		$html = $this->load->view('laporan/laporan_pdf', $data, TRUE);
 

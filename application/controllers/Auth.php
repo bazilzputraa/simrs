@@ -1,7 +1,9 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-class Auth extends CI_Controller
+require_once APPPATH . 'core/Public_Controller.php';
+
+class Auth extends Public_Controller
 {
 	public function __construct()
 	{
@@ -16,7 +18,7 @@ class Auth extends CI_Controller
 		{
 			redirect('dashboard');
 		}
-		$this->load->view('auth/login');
+		$this->load->view('auth/login', $this->data);
 	}
 
 	public function login()
@@ -26,7 +28,7 @@ class Auth extends CI_Controller
 
 		if ($this->form_validation->run() == FALSE)
 		{
-			$this->load->view('auth/login');
+			$this->load->view('auth/login', $this->data);
 			return;
 		}
 
@@ -108,12 +110,12 @@ class Auth extends CI_Controller
 				}
 
 				$this->session->set_flashdata('error_pasien', 'NIK atau password salah');
-				$this->load->view('auth/login_pasien');
+				$this->load->view('auth/login_pasien', $this->data);
 				return;
 			}
 		}
 
-		$this->load->view('auth/login_pasien');
+		$this->load->view('auth/login_pasien', $this->data);
 	}
 
 	public function register_pasien()
@@ -167,7 +169,7 @@ class Auth extends CI_Controller
 			}
 		}
 
-		$this->load->view('auth/register_pasien');
+		$this->load->view('auth/register_pasien', $this->data);
 	}
 
 	public function logout_pasien()

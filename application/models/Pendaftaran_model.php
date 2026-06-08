@@ -115,6 +115,36 @@ class Pendaftaran_model extends CI_Model
 		return $this->db->limit($limit)->get('pendaftaran')->result();
 	}
 
+	public function count_by_periode($start, $end)
+	{
+		$sql = "SELECT DATE(tgl_daftar) as tgl, COUNT(*) as jumlah
+			FROM pendaftaran
+			WHERE DATE(tgl_daftar) BETWEEN ? AND ?
+			GROUP BY DATE(tgl_daftar)
+			ORDER BY tgl";
+		return $this->db->query($sql, [$start, $end])->result();
+	}
+
+	public function count_by_poli_today()
+	{
+		$sql = "SELECT poli.nama, COUNT(*) as jumlah
+			FROM pendaftaran
+			JOIN poli ON pendaftaran.poli_id = poli.id
+			WHERE DATE(pendaftaran.tgl_daftar) = CURRENT_DATE
+			GROUP BY poli.nama
+			ORDER BY jumlah DESC";
+		return $this->db->query($sql)->result();
+	}
+
+	public function count_by_status_all()
+	{
+		$sql = "SELECT status, COUNT(*) as jumlah
+			FROM pendaftaran
+			WHERE DATE(tgl_daftar) = CURRENT_DATE
+			GROUP BY status";
+		return $this->db->query($sql)->result();
+	}
+
 	public function hitung_antrean($poli_id = NULL)
 	{
 		if ($poli_id) $this->db->where('poli_id', $poli_id);

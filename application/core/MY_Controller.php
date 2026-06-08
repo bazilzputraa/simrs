@@ -24,6 +24,26 @@ class MY_Controller extends CI_Controller
 		$this->data['user_nama'] = $this->session->userdata('nama');
 		$this->data['user_role'] = $this->role;
 		$this->data['has_permission'] = array($this, 'has_permission');
+
+		if ($this->_table_exists('setting'))
+		{
+			$this->load->model('Setting_model');
+			$this->data['nama_rs'] = $this->Setting_model->get('nama_rs', 'SIMRS');
+			$this->data['alamat_rs'] = $this->Setting_model->get('alamat_rs', '');
+			$this->data['kota_rs'] = $this->Setting_model->get('kota_rs', '');
+			$this->data['telp_rs'] = $this->Setting_model->get('telp_rs', '');
+			$this->data['email_rs'] = $this->Setting_model->get('email_rs', '');
+			$this->data['website_rs'] = $this->Setting_model->get('website_rs', '');
+		}
+		else
+		{
+			$this->data['nama_rs'] = 'SIMRS';
+			$this->data['alamat_rs'] = '';
+			$this->data['kota_rs'] = '';
+			$this->data['telp_rs'] = '';
+			$this->data['email_rs'] = '';
+			$this->data['website_rs'] = '';
+		}
 	}
 
 	private function _table_exists($table)

@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Fasilitas — SIMRS</title>
+	<title>Fasilitas — <?= $nama_rs ?></title>
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
@@ -30,7 +30,7 @@
 <body>
 <nav class="navbar navbar-expand-lg fixed-top">
 	<div class="container">
-		<a class="navbar-brand" href="<?= site_url('beranda') ?>"><i class="fas fa-hospital me-2"></i>SIMRS</a>
+		<a class="navbar-brand" href="<?= site_url('beranda') ?>"><i class="fas fa-hospital me-2"></i><?= $nama_rs ?></a>
 		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
 			<span class="navbar-toggler-icon"></span>
 		</button>
@@ -129,7 +129,7 @@
 	<div class="container">
 		<div class="row">
 			<div class="col-md-6">
-				<h6 class="mb-3"><i class="fas fa-hospital me-2"></i>SIMRS</h6>
+				<h6 class="mb-3"><i class="fas fa-hospital me-2"></i><?= $nama_rs ?></h6>
 				<p class="small">Memberikan pelayanan kesehatan terbaik untuk masyarakat.</p>
 			</div>
 			<div class="col-md-3">
@@ -142,12 +142,12 @@
 			<div class="col-md-3">
 				<h6 class="mb-3">Kontak</h6>
 				<ul class="list-unstyled small">
-					<li><i class="fas fa-phone me-2"></i>(021) 1234-5678</li>
+					<li><i class="fas fa-phone me-2"></i><?= $telp_rs ?: '(021) 1234-5678' ?></li>
 				</ul>
 			</div>
 		</div>
 		<hr class="border-secondary">
-		<p class="text-center small mb-0">&copy; <?= date('Y') ?> SIMRS</p>
+		<p class="text-center small mb-0">&copy; <?= date('Y') ?> <?= $nama_rs ?></p>
 	</div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

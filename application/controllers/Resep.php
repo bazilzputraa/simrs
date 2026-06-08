@@ -135,10 +135,10 @@ class Resep extends MY_Controller
 		$detail = $this->Resep_model->get_detail($id);
 
 		$this->load->library('Pdf');
-		$html = $this->load->view('resep/resep_pdf', [
+		$html = $this->load->view('resep/resep_pdf', array_merge($this->data, [
 			'row'    => $row,
 			'detail' => $detail
-		], TRUE);
+		]), TRUE);
 
 		$this->pdf->load_html($html);
 		$this->pdf->render();

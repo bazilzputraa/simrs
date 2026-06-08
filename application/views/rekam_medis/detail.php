@@ -45,6 +45,7 @@
 
 		<?php if (isset($tindakan) && $tindakan): ?>
 		<h6 class="border-bottom pb-2">Tindakan</h6>
+		<div class="table-responsive">
 		<table class="table table-sm">
 			<thead><tr><th>Tindakan</th><th>Jumlah</th><th>Tarif</th></tr></thead>
 			<tbody>
@@ -57,6 +58,7 @@
 				<?php endforeach; ?>
 			</tbody>
 		</table>
+		</div>
 		<?php endif; ?>
 	</div>
 </div>

@@ -23,6 +23,11 @@ class Dokter_model extends CI_Model
 		return $this->db->get_where('dokter', ['poli_id' => $poli_id, 'status' => TRUE])->result();
 	}
 
+	public function get_by_user($user_id)
+	{
+		return $this->db->get_where('dokter', ['user_id' => $user_id])->row();
+	}
+
 	public function get_last_kode()
 	{
 		$this->db->select_max('kode');

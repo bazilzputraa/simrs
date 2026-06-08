@@ -1,61 +1,57 @@
+<!DOCTYPE html>
 <html>
 <head>
-	<meta charset="UTF-8">
+	<meta charset="utf-8">
+	<title>Invoice — <?= $row->no_invoice ?></title>
 	<style>
-		@page { margin: 2cm; }
-		body { font-family: 'DejaVu Sans', sans-serif; font-size: 10px; color: #1e293b; line-height: 1.5; }
-		.header { border-bottom: 3px solid #1e293b; padding-bottom: 15px; margin-bottom: 20px; }
-		.header h1 { margin: 0; font-size: 20px; color: #1e293b; letter-spacing: 1px; }
-		.header .sub { font-size: 9px; color: #64748b; margin-top: 3px; }
-		.invoice-title { font-size: 16px; font-weight: bold; color: #1e293b; margin-bottom: 18px; letter-spacing: 0.5px; }
-		.info-row { width: 100%; margin-bottom: 20px; }
-		.info-left { float: left; width: 48%; }
-		.info-right { float: right; width: 48%; text-align: right; }
-		.info-table { width: 100%; font-size: 9px; }
-		.info-table td { padding: 2px 0; }
-		.info-table td:first-child { color: #64748b; width: 100px; }
+		body { font-family: 'DejaVu Sans', sans-serif; font-size: 10pt; color: #1e293b; }
+		.header { text-align: center; border-bottom: 2px solid #16a34a; padding-bottom: 10px; margin-bottom: 20px; }
+		.header h2 { margin: 0; font-size: 14pt; }
+		.header p { margin: 2px 0; color: #64748b; font-size: 8pt; }
+		.doc-title { text-align: center; font-size: 14pt; font-weight: bold; color: #16a34a; margin-bottom: 18px; letter-spacing: 2px; }
+		.info-table { width: 100%; font-size: 9pt; }
+		.info-table td { padding: 2px 5px; }
+		.info-table td:first-child { color: #64748b; width: 110px; }
+		.info-right { text-align: right; }
 		.info-right .info-table td:first-child { width: auto; padding-right: 8px; }
-		.clearfix::after { content: ""; display: table; clear: both; }
 		table.items { width: 100%; border-collapse: collapse; margin: 15px 0; }
-		table.items th { background: #1e293b; color: #fff; padding: 7px 6px; text-align: left; font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px; }
-		table.items td { padding: 6px; border-bottom: 1px solid #e2e8f0; font-size: 9px; }
+		table.items th { background: #16a34a; color: #fff; padding: 5px 8px; font-size: 9pt; text-align: left; }
+		table.items td { padding: 4px 8px; font-size: 9pt; border-bottom: 1px solid #e2e8f0; }
 		table.items tr:nth-child(even) { background: #f8fafc; }
-		.total-table { width: 280px; margin-left: auto; font-size: 9px; border-collapse: collapse; }
+		.total-table { width: 280px; margin-left: auto; font-size: 9pt; border-collapse: collapse; margin-top: 10px; }
 		.total-table td { padding: 4px 8px; border-bottom: 1px solid #e2e8f0; }
-		.total-table tr:last-child td { border-bottom: none; }
 		.total-table .total-label { color: #64748b; }
-		.total-table .grand-total { font-size: 12px; font-weight: bold; background: #1e293b; color: #fff; }
-		.total-table .grand-total td { padding: 6px 8px; }
-		.footer { text-align: center; margin-top: 35px; font-size: 8px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 10px; }
-		.badge { display: inline-block; padding: 2px 10px; font-size: 8px; font-weight: bold; letter-spacing: 0.5px; }
-		.badge-lunas { border: 1.5px solid #1e293b; color: #1e293b; }
-		.badge-pending { border: 1.5px solid #94a3b8; color: #94a3b8; }
+		.total-table .grand-total td { font-size: 11pt; font-weight: bold; background: #16a34a; color: #fff; padding: 6px 8px; border: none; }
+		.status-badge { display: inline-block; padding: 2px 10px; font-size: 8pt; font-weight: bold; }
+		.status-lunas { background: #16a34a; color: #fff; }
+		.status-pending { background: #f59e0b; color: #fff; }
+		.footer { text-align: center; margin-top: 30px; font-size: 8pt; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 10px; }
 	</style>
 </head>
 <body>
 	<div class="header">
-		<h1>RUMAH SAKIT TECHNO MEDIC</h1>
-		<div class="sub">Kabupaten Bantul, Daerah Istimewa Yogyakarta &nbsp;|&nbsp; Telp: (0274) 555-1234 &nbsp;|&nbsp; Email: admin@technomedic.co.id</div>
+		<h2><?= $nama_rs ?></h2>
+		<p><?= $alamat_rs ?><?= $kota_rs ? ', ' . $kota_rs : '' ?> &mdash; Telp: <?= $telp_rs ?: '-' ?><?= $email_rs ? ' &mdash; ' . $email_rs : '' ?></p>
 	</div>
 
-	<div class="invoice-title">INVOICE</div>
+	<div class="doc-title">INVOICE</div>
 
-	<div class="info-row clearfix">
-		<div class="info-left">
+	<table style="width:100%"><tr>
+		<td style="width:50%">
 			<table class="info-table">
 				<tr><td>No. Invoice</td><td>: <?= $row->no_invoice ?></td></tr>
 				<tr><td>Tanggal</td><td>: <?= format_tanggal($row->tgl_bayar) ?></td></tr>
-				<tr><td>Status</td><td>: <span class="badge <?= $row->status === 'lunas' ? 'badge-lunas' : 'badge-pending' ?>"><?= strtoupper($row->status) ?></span></td></tr>
+				<tr><td>Status</td><td>: <span class="status-badge status-<?= $row->status ?>"><?= strtoupper($row->status) ?></span></td></tr>
 			</table>
-		</div>
-		<div class="info-right">
+		</td>
+		<td style="width:50%" class="info-right">
 			<table class="info-table">
 				<tr><td>Pasien</td><td>: <?= $row->pasien_nama ?></td></tr>
 				<tr><td>No. RM</td><td>: <?= $row->no_rm ?></td></tr>
 				<tr><td>Registrasi</td><td>: <?= $row->no_registrasi ?? '-' ?></td></tr>
 			</table>
-		</div>
-	</div>
+		</td>
+	</tr></table>
 
 	<table class="items">
 		<thead>
@@ -67,22 +63,22 @@
 				<td><?= $no++ ?></td>
 				<td><?= ucfirst($d->kategori) ?></td>
 				<td><?= $d->keterangan ?></td>
-				<td style="text-align:right"><?= number_format($d->jumlah, 0, ',', '.') ?></td>
-				<td style="text-align:right"><?= 'Rp ' . number_format($d->subtotal, 0, ',', '.') ?></td>
+				<td style="text-align:right"><?= number_format((int)$d->jumlah, 0, ',', '.') ?></td>
+				<td style="text-align:right">Rp <?= number_format((int)$d->subtotal, 0, ',', '.') ?></td>
 			</tr>
 			<?php endforeach; ?>
 		</tbody>
 	</table>
 
 	<table class="total-table">
-		<tr><td class="total-label">Total</td><td style="text-align:right"><?= 'Rp ' . number_format($row->total, 0, ',', '.') ?></td></tr>
-		<tr><td class="total-label">Diskon</td><td style="text-align:right"><?= 'Rp ' . number_format($row->diskon, 0, ',', '.') ?></td></tr>
+		<tr><td class="total-label">Total</td><td style="text-align:right">Rp <?= number_format((int)$row->total, 0, ',', '.') ?></td></tr>
+		<tr><td class="total-label">Diskon</td><td style="text-align:right">Rp <?= number_format((int)$row->diskon, 0, ',', '.') ?></td></tr>
 		<tr><td class="total-label">Metode Bayar</td><td style="text-align:right"><?= ucfirst($row->metode_bayar) ?></td></tr>
-		<tr class="grand-total"><td>GRAND TOTAL</td><td style="text-align:right"><?= 'Rp ' . number_format($row->grand_total, 0, ',', '.') ?></td></tr>
+		<tr class="grand-total"><td>GRAND TOTAL</td><td style="text-align:right">Rp <?= number_format((int)$row->grand_total, 0, ',', '.') ?></td></tr>
 	</table>
 
 	<div class="footer">
-		<p>Terima kasih telah menggunakan layanan Rumah Sakit Techno Medic</p>
+		<p>Terima kasih telah menggunakan layanan <?= $nama_rs ?></p>
 		<p>Dicetak pada: <?= date('d/m/Y H:i') ?></p>
 	</div>
 </body>

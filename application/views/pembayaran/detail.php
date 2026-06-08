@@ -15,6 +15,7 @@
 			<div class="col-md-2"><strong>Metode:</strong> <?= ucfirst($row->metode_bayar) ?></div>
 		</div>
 
+		<div class="table-responsive">
 		<table class="table table-bordered">
 			<thead>
 				<tr><th>Kategori</th><th>Keterangan</th><th>Jumlah</th><th>Subtotal</th></tr>
@@ -44,6 +45,7 @@
 				</tr>
 			</tfoot>
 		</table>
+		</div>
 
 		<?php if ($row->status == 'pending'): ?>
 		<a href="<?= site_url('pembayaran/lunas/'.$row->id) ?>" class="btn btn-success"><i class="fas fa-check me-1"></i>Tandai Lunas</a>

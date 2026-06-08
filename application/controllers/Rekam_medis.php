@@ -117,10 +117,10 @@ class Rekam_medis extends MY_Controller
 		$tindakan = $this->RekamMedis_model->get_tindakan($id);
 
 		$this->load->library('Pdf');
-		$html = $this->load->view('rekam_medis/rm_pdf', [
+		$html = $this->load->view('rekam_medis/rm_pdf', array_merge($this->data, [
 			'row'      => $row,
 			'tindakan' => $tindakan
-		], TRUE);
+		]), TRUE);
 
 		$this->pdf->load_html($html);
 		$this->pdf->render();

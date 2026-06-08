@@ -36,24 +36,24 @@ if ( ! function_exists('status_badge'))
 	function status_badge($status)
 	{
 		$map = array(
-			'menunggu'  => 'warning',
+			'menunggu'  => 'warning text-dark',
 			'dipanggil' => 'primary',
-			'diperiksa' => 'info',
+			'diperiksa' => 'info text-dark',
 			'selesai'   => 'success',
 			'batal'     => 'danger',
-			'pending'   => 'warning',
+			'pending'   => 'warning text-dark',
 			'lunas'     => 'success',
-			'rawat'     => 'info',
+			'rawat'     => 'info text-dark',
 			'keluar'    => 'secondary',
 			'tersedia'  => 'success',
 			'terisi'    => 'danger',
-			'perbaikan' => 'warning',
+			'perbaikan' => 'warning text-dark',
 			'aktif'     => 'success',
 			'tidak_aktif' => 'danger',
 			'ditebus'   => 'primary',
 		);
 		$b = $map[$status] ?? 'secondary';
-		return '<span class="badge badge-' . $b . '">' . ucfirst($status) . '</span>';
+		return '<span class="badge bg-' . $b . '">' . ucfirst($status) . '</span>';
 	}
 }
 

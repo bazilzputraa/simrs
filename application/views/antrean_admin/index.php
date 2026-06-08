@@ -38,6 +38,7 @@ foreach ($antrean as $a) {
 				<span class="badge badge-accent"><?= count($poli['antrean']) ?> antrean</span>
 			</div>
 			<div class="card-body p-0">
+				<div class="table-responsive">
 				<table class="table table-hover mb-0 align-middle">
 					<thead class="table-light">
 						<tr>
@@ -80,6 +81,7 @@ foreach ($antrean as $a) {
 						<?php endforeach; ?>
 					</tbody>
 				</table>
+				</div>
 			</div>
 		</div>
 	</div>

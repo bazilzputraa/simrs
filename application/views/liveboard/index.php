@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Liveboard Antrean — SIMRS</title>
+	<title>Liveboard Antrean — <?= $nama_rs ?></title>
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -135,7 +135,7 @@
 </head>
 <body>
 	<div class="header">
-		<h1><i class="fas fa-hospital"></i>SIMRS — Liveboard Antrean</h1>
+		<h1><i class="fas fa-hospital"></i><?= $nama_rs ?> — Liveboard Antrean</h1>
 		<div class="d-flex align-items-center gap-3">
 			<button class="sound-toggle" id="soundToggle" title="Suara panggilan"><i class="fas fa-volume-up me-1"></i> Suara</button>
 			<div class="clock" id="clock">--:--:--</div>
@@ -143,21 +143,40 @@
 	</div>
 
 	<div class="selamat-datang">
-		<i class="fas fa-info-circle me-2"></i>Selamat datang di Rumah Sakit. Silakan menunggu nomor antrean Anda dipanggil.
+		<i class="fas fa-info-circle me-2"></i>Selamat datang di <?= $nama_rs ?>. Silakan menunggu nomor antrean Anda dipanggil.
 		<small>Nomor yang sedang dipanggil akan ditandai dengan latar hijau menyala</small>
 	</div>
 
 	<div class="board" id="board"></div>
-	<div class="footer-bar">Sistem Informasi Manajemen Rumah Sakit &mdash; Data diperbarui otomatis setiap 5 detik</div>
+	<div class="footer-bar"><?= $nama_rs ?> &mdash; Data diperbarui otomatis setiap 5 detik</div>
 
 	<script>
+	var audioCtx = null;
 	var prevCalled = {};
 	var soundEnabled = true;
+
+	function getAudioCtx() {
+		if (!audioCtx) {
+			audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+		}
+		return audioCtx;
+	}
+
+	function resumeAudio() {
+		var ctx = getAudioCtx();
+		if (ctx.state === 'suspended') {
+			ctx.resume();
+		}
+	}
+
+	document.addEventListener('click', resumeAudio, { once: true });
+	document.addEventListener('touchstart', resumeAudio, { once: true });
 
 	document.getElementById('soundToggle').onclick = function() {
 		soundEnabled = !soundEnabled;
 		this.innerHTML = soundEnabled ? '<i class="fas fa-volume-up me-1"></i> Suara' : '<i class="fas fa-volume-mute me-1"></i> Diam';
 		this.classList.toggle('muted');
+		resumeAudio();
 	};
 
 	function updateClock() {
@@ -172,7 +191,8 @@
 
 	function beep() {
 		try {
-			var ctx = new (window.AudioContext || window.webkitAudioContext)();
+			var ctx = getAudioCtx();
+			if (ctx.state !== 'running') return;
 			var osc = ctx.createOscillator();
 			var gain = ctx.createGain();
 			osc.type = 'sine';
@@ -208,6 +228,9 @@
 		beep();
 		setTimeout(function(){ speak(teks); }, 300);
 	}
+
+	// Pre-load speech voices
+	window.speechSynthesis && window.speechSynthesis.getVoices();
 
 	function loadData() {
 		var x = new XMLHttpRequest();

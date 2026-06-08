@@ -118,7 +118,7 @@ class Pendaftaran extends MY_Controller
 		}
 
 		$this->load->library('Pdf');
-		$html = $this->load->view('pendaftaran/pendaftaran_pdf', ['row' => $row], TRUE);
+		$html = $this->load->view('pendaftaran/pendaftaran_pdf', array_merge($this->data, ['row' => $row]), TRUE);
 
 		$this->pdf->load_html($html);
 		$this->pdf->render();

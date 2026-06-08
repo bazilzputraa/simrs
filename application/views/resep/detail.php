@@ -13,6 +13,7 @@
 			<div class="col-md-4"><strong>Status:</strong> <?= status_badge($row->status) ?></div>
 		</div>
 
+		<div class="table-responsive">
 		<table class="table table-bordered">
 			<thead>
 				<tr><th>Obat</th><th>Jumlah</th><th>Aturan Pakai</th><th>Harga</th><th>Subtotal</th></tr>
@@ -35,5 +36,6 @@
 				</tr>
 			</tfoot>
 		</table>
+		</div>
 	</div>
 </div>
